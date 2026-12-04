@@ -495,4 +495,3 @@ kubectl get svc nginx-ingress-ingress-nginx-controller -n ingress-nginx -o jsonp
 ## **Congratulations!** <br/>
 ![EasyShop Website Screenshot](./public/Deployed.png)
 
-### Your project is now deployed.
