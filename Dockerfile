@@ -1,41 +1,39 @@
-# Stage 1: Development/Build Stage
-FROM node:18-alpine AS builder
+# Stage 1: Build the application
+FROM node:22-alpine AS builder
 
-# Set working directory
 WORKDIR /app
 
-# Install necessary build dependencies
 RUN apk add --no-cache python3 make g++
 
-# Copy package files
-COPY package*.json ./
+COPY package.json package-lock.json ./
 
-# Install dependencies
 RUN npm ci
 
-# Copy all project files
 COPY . .
 
-# Build the Next.js application
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV NODE_OPTIONS="--max-old-space-size=2048"
+
 RUN npm run build
 
-# Stage 2: Production Stage
-FROM node:18-alpine AS runner
+# Stage 2: Production runtime
+FROM node:22-alpine AS runner
 
-# Set working directory
 WORKDIR /app
 
-# Copy necessary files from builder stage
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
-COPY --from=builder /app/public ./public
-
-# Set environment variables
 ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
 
-# Expose the port the app runs on
+COPY --from=builder --chown=node:node /app/.next/standalone ./
+COPY --from=builder --chown=node:node /app/.next/static ./.next/static
+COPY --from=builder --chown=node:node /app/public ./public
+
+RUN mkdir -p .next/cache && chown node:node .next/cache
+
+USER node
+
 EXPOSE 3000
 
-# Command to run the application
 CMD ["node", "server.js"]
