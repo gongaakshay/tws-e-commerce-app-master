@@ -56,4 +56,10 @@ const productSchema = new mongoose.Schema({
   timestamps: true
 });
 
-export default mongoose.models.Product || mongoose.model('Product', productSchema);
+type IProduct = mongoose.InferSchemaType<typeof productSchema>;
+
+const Product: mongoose.Model<IProduct> =
+  mongoose.models.Product ||
+  mongoose.model<IProduct>('Product', productSchema);
+
+export default Product;

@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { NextRequest, NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
 import Cart from '@/lib/models/cart';
@@ -28,7 +30,11 @@ export async function GET(request: NextRequest) {
       cart.items.map(async (item) => {
         // Cart items store originalId values, not the Product document _id.
         const product = await Product.findOne({ originalId: item.product });
-        const itemObj = typeof item.toObject === 'function' ? item.toObject() : item;
+        const itemObj = {
+  product: item.product,
+  quantity: item.quantity,
+  price: item.price,
+};
         return {
           ...itemObj,
           product: product ? {
@@ -120,7 +126,11 @@ export async function POST(request: NextRequest) {
       cart.items.map(async (item) => {
         // Cart items store originalId values, not the Product document _id.
         const product = await Product.findOne({ originalId: item.product });
-        const itemObj = typeof item.toObject === 'function' ? item.toObject() : item;
+        const itemObj = {
+  product: item.product,
+  quantity: item.quantity,
+  price: item.price,
+};
         return {
           ...itemObj,
           product: product ? {

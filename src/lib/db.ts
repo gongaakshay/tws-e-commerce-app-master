@@ -9,25 +9,26 @@ declare global {
   var mongoose: MongooseCache | undefined;
 }
 
-const MONGODB_URI =
-  process.env.MONGODB_URI ||
-  (process.env.NODE_ENV === 'production' ? '' : 'mongodb://localhost:27017/easyshop');
-
-if (!MONGODB_URI) {
-  throw new Error('MONGODB_URI must be defined in the environment');
-}
-
-let cached: MongooseCache = (global.mongoose as MongooseCache) || {
+let cached: MongooseCache = global.mongoose || {
   conn: null,
   promise: null,
 };
 
-// Keep the connection cache on global state so it survives module reloads.
 if (!global.mongoose) {
   global.mongoose = cached;
 }
 
 async function dbConnect() {
+  const MONGODB_URI =
+    process.env.MONGODB_URI ||
+    (process.env.NODE_ENV === 'production'
+      ? ''
+      : 'mongodb://localhost:27017/easyshop');
+
+  if (!MONGODB_URI) {
+    throw new Error('MONGODB_URI must be defined in the environment');
+  }
+
   if (cached.conn) {
     return cached.conn;
   }

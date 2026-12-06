@@ -1,16 +1,17 @@
 import { NextRequest } from 'next/server';
 import { jwtVerify, SignJWT } from 'jose';
 
-const jwtSecret = process.env.JWT_SECRET;
+function getJwtSecret() {
+  const jwtSecret = process.env.JWT_SECRET;
 
-if (!jwtSecret && process.env.NODE_ENV === 'production') {
-  throw new Error('JWT_SECRET must be defined in the environment');
+  if (!jwtSecret && process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET must be defined in the environment');
+  }
+
+  return new TextEncoder().encode(
+    jwtSecret || 'development-only-secret-change-me'
+  );
 }
-
-const JWT_SECRET = new TextEncoder().encode(
-  jwtSecret || 'development-only-secret-change-me'
-);
-
 export interface JWTPayload {
   userId: string;
   role: string;
@@ -21,7 +22,7 @@ export const generateToken = async (payload: JWTPayload): Promise<string> => {
   return new SignJWT(payload)
     .setProtectedHeader({ alg: 'HS256' })
     .setExpirationTime('30d')
-    .sign(JWT_SECRET);
+    .sign(getJwtSecret());
 };
 
 export const verifyToken = async (token: string): Promise<JWTPayload | null> => {
@@ -30,7 +31,7 @@ export const verifyToken = async (token: string): Promise<JWTPayload | null> => 
   }
 
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, getJwtSecret());
     if (!payload.userId || !payload.role) {
       return null;
     }
@@ -85,3 +86,5 @@ export const requireRole = async (request: NextRequest, roles: string[]) => {
   }
   return auth;
 };
+
+export const dynamic = 'force-dynamic';
