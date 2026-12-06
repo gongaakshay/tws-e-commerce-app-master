@@ -7,7 +7,7 @@ export async function createCookies(token: string) {
     throw new Error('A valid authentication token is required');
   }
 
-  cookies().set({
+  (await cookies()).set({
     name: "token",
     value: token,
     httpOnly: true,
@@ -19,14 +19,14 @@ export async function createCookies(token: string) {
 }
 
 export async function removeCookies() {
-  cookies().delete({
+  (await cookies()).delete({
     name: "token",
     path: "/",
   });
 }
 
 export async function getCookies(name: string) {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const cookie = await cookieStore.get(name);
   return cookie;
 }

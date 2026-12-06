@@ -6,10 +6,8 @@ import Product from '@/lib/models/product';
 import { requireAuth } from '@/lib/auth/utils';
 
 // Get single product
-export async function GET(
-  request: NextRequest,
-  { params }: { params: { productId: string } }
-) {
+export async function GET(request: NextRequest, props: { params: Promise<{ productId: string }> }) {
+  const params = await props.params;
   try {
     await dbConnect();
     
@@ -35,7 +33,7 @@ export async function GET(
 // Create single product
 export async function POST(
   request: NextRequest,
-  { params }: { params: { productId: string } }
+  { params }: { params: Promise<{ productId: string }> }
 ) {
   try {
     await dbConnect();
@@ -55,10 +53,8 @@ export async function POST(
 }
 
 // Update product (admin only)
-export async function PUT(
-  request: NextRequest,
-  { params }: { params: { productId: string } }
-) {
+export async function PUT(request: NextRequest, props: { params: Promise<{ productId: string }> }) {
+  const params = await props.params;
   try {
     const auth = await requireAuth(request);
     if (auth.role !== 'admin') {
@@ -94,10 +90,8 @@ export async function PUT(
 }
 
 // Delete product (admin only)
-export async function DELETE(
-  request: NextRequest,
-  { params }: { params: { productId: string } }
-) {
+export async function DELETE(request: NextRequest, props: { params: Promise<{ productId: string }> }) {
+  const params = await props.params;
   try {
     const auth = await requireAuth(request);
     if (auth.role !== 'admin') {
