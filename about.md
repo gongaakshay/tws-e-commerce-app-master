@@ -6,7 +6,9 @@
 [![Redux](https://img.shields.io/badge/Redux-2.2.1-purple?style=flat-square&logo=redux)](https://redux.js.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-EasyShop is a modern, full-stack e-commerce platform built with Next.js 14, TypeScript, and MongoDB. It features a beautiful UI with Tailwind CSS, secure authentication, real-time cart updates, and a seamless shopping experience.
+EasyShop is Akshay Gonga's customized e-commerce and DevOps portfolio project, built with Next.js 14, TypeScript, and MongoDB. It features a responsive UI with Tailwind CSS, authentication, real-time cart updates, and a shopping experience. Infrastructure and pipeline files are retained as configuration examples; deployment and CI/CD are not presented as completed.
+
+**Project repository:** [github.com/gongaakshay/tws-e-commerce-app-master](https://github.com/gongaakshay/tws-e-commerce-app-master)
 
 ## ✨ Features
 
@@ -327,15 +329,18 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📫 Contact
 
-For questions or feedback, please open an issue or contact the maintainers:
+For questions or feedback, please open a GitHub issue.
 
-- Maintainer - [@Md. Afzal hassan Ehsani](https://github.com/iemafzalhassan)
-- Project Link: [https://github.com/iemafzalhassan/easyshop](https://github.com/iemafzalhassan/easyshop)
+- Maintainer: [Akshay Gonga](https://github.com/gongaakshay)
+- Location: Hyderabad, Telangana, India
+- Project repository: [https://github.com/gongaakshay/tws-e-commerce-app-master](https://github.com/gongaakshay/tws-e-commerce-app-master)
+
+This customized project builds on the original EasyShop project by Md. Afzal Hassan Ehsani. The original copyright notice and MIT license are preserved in [LICENSE](LICENSE).
 
 ---
 
 <div align="center">
   <p>
-    Made with ❤️ by <a href="https://iemafzalhassan.tech" target="_blank"><b>Md. Afzal Hassan Ehsani</b></a>
+    Customized and maintained by <a href="https://github.com/gongaakshay" target="_blank" rel="noopener noreferrer"><b>Akshay Gonga</b></a>
   </p>
 </div>

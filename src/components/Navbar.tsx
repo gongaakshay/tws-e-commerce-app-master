@@ -167,7 +167,7 @@ const Navbar = () => {
               asChild
             >
               <a
-                href="https://github.com/iemafzalhassan/EasyShop"
+                href="https://github.com/gongaakshay/tws-e-commerce-app-master"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2"

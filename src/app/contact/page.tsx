@@ -1,8 +1,7 @@
 import ContactForm from "@/components/forms/ContactForm";
 import { Button } from "@/components/ui/button";
 import { Metadata } from "next";
-import { FaGithub, FaLinkedinIn, FaTwitter } from "react-icons/fa";
-import Link from "next/link";
+import { FaGithub } from "react-icons/fa";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,23 +16,15 @@ const ContactPage = () => {
       <div className="flex gap-7 mt-6 flex-col-reverse md:flex-row">
         <div className="left w-full md:w-2/5">
           <div>
-            <h4 className="font-semibold mb-1">Address</h4>
+            <h4 className="font-semibold mb-1">Location</h4>
             <p className="text-sm text-muted-foreground">
-              Bihar, India
+              Hyderabad, Telangana, India
             </p>
           </div>
 
           <div className="mt-4">
-            <h4 className="font-semibold mb-1">Phone</h4>
-            <p className="text-sm text-muted-foreground">+91 9400344657</p>
-          </div>
-
-          <div className="mt-4">
-            <h4 className="font-semibold mb-1">Email Address</h4>
-            <p className="text-sm text-muted-foreground">iemafzalhassan@gmail.com</p>
-          </div>
-          <div className="mt-4">
-            <h3 className="font-semibold">Follow Me</h3>
+            <h4 className="font-semibold mb-1">Maintainer</h4>
+            <p className="text-sm text-muted-foreground">Akshay Gonga</p>
             <div className="flex flex-wrap gap-3 items-center mt-4">
               <Button
                 variant="outline"
@@ -41,37 +32,12 @@ const ContactPage = () => {
                 asChild
               >
                 <a
-                  href="https://github.com/iemafzalhassan"
+                  href="https://github.com/gongaakshay"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Akshay Gonga on GitHub"
                 >
                   <FaGithub />
-                </a>
-              </Button>
-              <Button
-                variant="outline"
-                className="rounded-full h-10 w-10 hover:bg-primary hover:text-white p-0"
-                asChild
-              >
-                <a
-                  href="https://www.linkedin.com/in/iemafzalhassan"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FaLinkedinIn />
-                </a>
-              </Button>
-              <Button
-                variant="outline"
-                className="rounded-full h-10 w-10 hover:bg-primary hover:text-white p-0"
-                asChild
-              >
-                <a
-                  href="https://twitter.com/iemafzalhassan"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FaTwitter />
                 </a>
               </Button>
             </div>

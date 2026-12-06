@@ -51,5 +51,5 @@ cartSchema.pre('save', async function(next) {
   next();
 });
 
-const Cart = mongoose.models.Cart || mongoose.model<ICart>('Cart', cartSchema);
+const Cart: mongoose.Model<ICart> = mongoose.models.Cart || mongoose.model<ICart>('Cart', cartSchema);
 export default Cart;

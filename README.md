@@ -6,7 +6,9 @@
 [![Redux](https://img.shields.io/badge/Redux-2.2.1-purple?style=flat-square&logo=redux)](https://redux.js.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-EasyShop is a modern, full-stack e-commerce platform built with Next.js 14, TypeScript, and MongoDB. It features a beautiful UI with Tailwind CSS, secure authentication, real-time cart updates, and a seamless shopping experience.
+EasyShop is Akshay Gonga's customized e-commerce and DevOps portfolio project, built with Next.js 14, TypeScript, and MongoDB. It features a responsive UI with Tailwind CSS, authentication, real-time cart updates, and a shopping experience. Infrastructure and pipeline files are retained as configuration examples; deployment and CI/CD are not presented as completed.
+
+**Project repository:** [github.com/gongaakshay/tws-e-commerce-app-master](https://github.com/gongaakshay/tws-e-commerce-app-master)
 
 ## ✨ Features
 
@@ -97,7 +99,7 @@ sudo ./aws/install
 1. **Clone the Repository:**
 First, clone this repo to your local machine:<br/>
 ```bash
-git clone https://github.com/LondheShubham153/tws-e-commerce-app.git
+git clone https://github.com/gongaakshay/tws-e-commerce-app-master.git
 cd terraform
 ```
 2. **Generate SSH Key Pair:**
@@ -225,7 +227,7 @@ sudo systemctl status jenkins
 > > In **General**<br/>
 > > - **Description:** EasyShop<br/>
 > > - **Check the box:** `GitHub project`<br/>
-> > - **GitHub Repo URL:** `https://github.com/<your user-name/tws-e-commerce-app`<br/>
+> > - **GitHub Repo URL:** `https://github.com/gongaakshay/tws-e-commerce-app-master`<br/>
 >
 > > In **Trigger**<br/>
 > > - **Check the box:**`GitHub hook trigger for GITScm polling`<br/>
@@ -233,7 +235,7 @@ sudo systemctl status jenkins
 > > In **Pipeline**<br/>
 > > - **Definition:** `Pipeline script from SCM`<br/>
 > > - **SCM:** `Git`<br/>
-> > - **Repository URL:** `https://github.com/<your user-name/tws-e-commerce-app`<br/>
+> > - **Repository URL:** `https://github.com/gongaakshay/tws-e-commerce-app-master`<br/>
 > > - **Credentials:** `github-credentials`<br/>
 > > - **Branch:** master<br/>
 > > - **Script Path:** `Jenkinsfile`<br/>
@@ -492,6 +494,6 @@ kubectl get svc nginx-ingress-ingress-nginx-controller -n ingress-nginx -o jsonp
 >> kubectl describe challenges -n easyshop
 >> ```
 
-## **Congratulations!** <br/>
+## **Application Preview** <br/>
 ![EasyShop Website Screenshot](./public/Deployed.png)
 

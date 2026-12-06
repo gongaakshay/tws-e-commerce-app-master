@@ -34,13 +34,13 @@ const ShippingAddressForm = ({ onFormDataChange }: ShippingAddressFormProps) => 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      title: "Afzal Hassan",
-      phone: "+91 9400990439",
-      streetAddress: "House 1, Street 1",
-      city: "Muzaffarpur",
-      state: "Bihar",
-      country: "India",
-      zip: "840000",
+      title: "",
+      phone: "",
+      streetAddress: "",
+      city: "",
+      state: "",
+      country: "",
+      zip: "",
     },
   });
 
@@ -103,7 +103,7 @@ const ShippingAddressForm = ({ onFormDataChange }: ShippingAddressFormProps) => 
                   <FormItem>
                     <FormLabel>Phone</FormLabel>
                     <FormControl>
-                      <Input placeholder="+88017*********" {...field} />
+                      <Input placeholder="Enter your phone number" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -188,7 +188,7 @@ const ShippingAddressForm = ({ onFormDataChange }: ShippingAddressFormProps) => 
                   <FormLabel>Street Address</FormLabel>
                   <FormControl>
                     <Textarea
-                      placeholder="eg: 2148 Straford Park"
+                      placeholder="Enter your street address"
                       id="streetAddress"
                       {...field}
                     />
