@@ -62,10 +62,10 @@ const formSchema = z.object({
     .min(2, "Name must contain at least 2 character(s)")
     .max(20, "Name must contain at most 20 character(s)"),
   email: z
-    .string({ required_error: "Email is Required" })
+    .string({ error: (issue) => issue.input === undefined ? "Email is Required" : undefined })
     .email("Please enter your valid email address"),
   bio: z
-    .string({ required_error: "bio is required" })
+    .string({ error: (issue) => issue.input === undefined ? "bio is required" : undefined })
     .min(2, "bio is required")
     .max(100, "bio less than or equal to 300 characters"),
 });
