@@ -28,3 +28,7 @@ README.md
 *.md
 .vscode
 .idea
+
+terraform/
+Jenkinsfile
+.env.*

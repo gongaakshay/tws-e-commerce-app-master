@@ -93,3 +93,14 @@ terraform/terraform.tfstate
 terraform/terraform.tfstate.backup
 terra-key.pub
 terra-key
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+terraform/terra-key*
+*.pem
+crash.log
+crash.*.log
