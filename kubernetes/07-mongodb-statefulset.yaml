@@ -16,20 +16,36 @@ spec:
     spec:
       containers:
         - name: mongodb
-          image: mongo:latest
+          image: mongo:8.0
           ports:
             - containerPort: 27017
+          envFrom:
+            - secretRef:
+                name: mongodb-root
+            - secretRef:
+                name: mongodb-app
           volumeMounts:
             - name: mongodb-storage
               mountPath: /data/db
+            - name: mongodb-init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
           resources:
             requests:
-              memory: "256Mi"
+              memory: "512Mi"
               cpu: "250m"
             limits:
-              memory: "512Mi"
+              memory: "1Gi"
               cpu: "500m"
+          readinessProbe:
+            tcpSocket:
+              port: 27017
+            initialDelaySeconds: 10
+            periodSeconds: 5
       volumes:
         - name: mongodb-storage
           persistentVolumeClaim:
             claimName: mongodb-pvc
+        - name: mongodb-init
+          configMap:
+            name: mongodb-init
