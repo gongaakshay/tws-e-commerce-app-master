@@ -106,8 +106,23 @@ pipeline {
                           docker login -u "$DOCKER_USER" \
                           --password-stdin
 
-                        docker push $APP_IMAGE:$IMAGE_TAG
-                        docker push $MIGRATION_IMAGE:$IMAGE_TAG
+                        push_with_retry() {
+    for attempt in 1 2 3; do
+        if docker push "$1"; then
+            return 0
+        fi
+
+        echo "Push failed on attempt $attempt"
+        if [ "$attempt" -lt 3 ]; then
+            sleep 15
+        fi
+    done
+
+    return 1
+}
+
+push_with_retry "$APP_IMAGE:$IMAGE_TAG"
+push_with_retry "$MIGRATION_IMAGE:$IMAGE_TAG"
                     '''
                 }
             }
