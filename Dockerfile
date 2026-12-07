@@ -1,12 +1,11 @@
 # Stage 1: Build the application
-FROM node:22-alpine AS builder
+FROM node:22-alpine3.25 AS builder
 
 WORKDIR /app
 
 RUN apk add --no-cache python3 make g++
 
 COPY package.json package-lock.json ./
-
 RUN npm ci
 
 COPY . .
@@ -16,8 +15,14 @@ ENV NODE_OPTIONS="--max-old-space-size=2048"
 
 RUN npm run build
 
-# Stage 2: Production runtime
-FROM node:22-alpine AS runner
+# Stage 2: Minimal production runtime
+FROM alpine:3.25 AS runner
+
+RUN apk add --no-cache libstdc++ libatomic ca-certificates \
+    && addgroup -g 1000 node \
+    && adduser -u 1000 -G node -s /bin/sh -D node
+
+COPY --from=builder /usr/local/bin/node /usr/local/bin/node
 
 WORKDIR /app
 

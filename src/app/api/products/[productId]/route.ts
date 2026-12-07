@@ -30,28 +30,6 @@ export async function GET(request: NextRequest, props: { params: Promise<{ produ
   }
 }
 
-// Create single product
-export async function POST(
-  request: NextRequest,
-  { params }: { params: Promise<{ productId: string }> }
-) {
-  try {
-    await dbConnect();
-    
-    const body = await request.json();
-    
-    const product = await Product.create(body);
-    
-    return NextResponse.json(product);
-  } catch (error: any) {
-    console.error('Product error:', error);
-    return NextResponse.json(
-      { error: error.message || 'Internal Server Error' },
-      { status: 500 }
-    );
-  }
-}
-
 // Update product (admin only)
 export async function PUT(request: NextRequest, props: { params: Promise<{ productId: string }> }) {
   const params = await props.params;

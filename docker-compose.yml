@@ -14,7 +14,7 @@ services:
     restart: unless-stopped
 
   app:
-    image: easyshop-app:v1
+    image: easyshop-app:v4
     build:
       context: .
       dockerfile: Dockerfile
@@ -30,7 +30,7 @@ services:
     restart: unless-stopped
 
   migration:
-    image: easyshop-migration:v1
+    image: easyshop-migration:v3
     build:
       context: .
       dockerfile: scripts/Dockerfile.migration
