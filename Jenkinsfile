@@ -1,124 +1,137 @@
-@Library('Shared') _
-
 pipeline {
     agent any
-    
-    environment {
-        // Update the main app image name to match the deployment file
-        DOCKER_IMAGE_NAME = 'trainwithshubham/easyshop-app'
-        DOCKER_MIGRATION_IMAGE_NAME = 'trainwithshubham/easyshop-migration'
-        DOCKER_IMAGE_TAG = "${BUILD_NUMBER}"
-        GITHUB_CREDENTIALS = credentials('github-credentials')
-        GIT_BRANCH = "master"
+
+    options {
+        skipDefaultCheckout()
+        disableConcurrentBuilds()
+        timestamps()
     }
-    
+
+    environment {
+        APP_IMAGE = 'gongaakshay71/easyshop-app'
+        MIGRATION_IMAGE = 'gongaakshay71/easyshop-migration'
+    }
+
     stages {
-        stage('Cleanup Workspace') {
+        stage('Checkout Code') {
             steps {
+                deleteDir()
+                checkout scm
+
                 script {
-                    clean_ws()
+                    env.SHORT_COMMIT = sh(
+                        script: 'git rev-parse --short=12 HEAD',
+                        returnStdout: true
+                    ).trim()
+
+                    env.IMAGE_TAG = "ci-${BUILD_NUMBER}-${SHORT_COMMIT}"
                 }
             }
         }
-        
-        stage('Clone Repository') {
+
+        stage('Repository Secret Scan') {
             steps {
-                script {
-                    clone("https://github.com/LondheShubham153/tws-e-commerce-app.git","master")
-                }
+                sh '''
+                    trivy fs --scanners secret \
+                      --skip-dirs .git \
+                      --exit-code 1 --timeout 10m .
+                '''
             }
         }
-        
-        stage('Build Docker Images') {
-            parallel {
-                stage('Build Main App Image') {
-                    steps {
-                        script {
-                            docker_build(
-                                imageName: env.DOCKER_IMAGE_NAME,
-                                imageTag: env.DOCKER_IMAGE_TAG,
-                                dockerfile: 'Dockerfile',
-                                context: '.'
-                            )
-                        }
-                    }
-                }
-                
-                stage('Build Migration Image') {
-                    steps {
-                        script {
-                            docker_build(
-                                imageName: env.DOCKER_MIGRATION_IMAGE_NAME,
-                                imageTag: env.DOCKER_IMAGE_TAG,
-                                dockerfile: 'scripts/Dockerfile.migration',
-                                context: '.'
-                            )
-                        }
-                    }
-                }
-            }
-        }
-        
-        stage('Run Unit Tests') {
+
+        stage('Validate Application') {
             steps {
-                script {
-                    run_tests()
-                }
+                sh '''
+                    docker build --pull --target builder \
+                      -t easyshop-ci-builder:$IMAGE_TAG .
+
+                    docker run --rm \
+                      easyshop-ci-builder:$IMAGE_TAG \
+                      npm audit --omit=dev --audit-level=high
+                '''
             }
         }
-        
-        stage('Security Scan with Trivy') {
+
+        stage('Build Application Image') {
             steps {
-                script {
-                    // Create directory for results
-                  
-                    trivy_scan()
-                    
-                }
+                sh '''
+                    docker build -t $APP_IMAGE:$IMAGE_TAG .
+                '''
             }
         }
-        
+
+        stage('Build Migration Image') {
+            steps {
+                sh '''
+                    docker build \
+                      -f scripts/Dockerfile.migration \
+                      -t $MIGRATION_IMAGE:$IMAGE_TAG .
+                '''
+            }
+        }
+
+        stage('Trivy Security Scan') {
+            steps {
+                sh '''
+                    trivy image --image-src docker \
+                      --scanners vuln,secret \
+                      --severity HIGH,CRITICAL \
+                      --exit-code 1 --timeout 10m \
+                      $APP_IMAGE:$IMAGE_TAG
+
+                    trivy image --image-src docker \
+                      --scanners vuln,secret \
+                      --severity HIGH,CRITICAL \
+                      --exit-code 1 --timeout 10m \
+                      $MIGRATION_IMAGE:$IMAGE_TAG
+                '''
+            }
+        }
+
         stage('Push Docker Images') {
-            parallel {
-                stage('Push Main App Image') {
-                    steps {
-                        script {
-                            docker_push(
-                                imageName: env.DOCKER_IMAGE_NAME,
-                                imageTag: env.DOCKER_IMAGE_TAG,
-                                credentials: 'docker-hub-credentials'
-                            )
-                        }
-                    }
-                }
-                
-                stage('Push Migration Image') {
-                    steps {
-                        script {
-                            docker_push(
-                                imageName: env.DOCKER_MIGRATION_IMAGE_NAME,
-                                imageTag: env.DOCKER_IMAGE_TAG,
-                                credentials: 'docker-hub-credentials'
-                            )
-                        }
-                    }
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'docker-hub-credentials',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_TOKEN'
+                )]) {
+                    sh '''
+                        set +x
+                        set -eu
+
+                        export DOCKER_CONFIG=$(mktemp -d)
+                        trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+
+                        printf '%s' "$DOCKER_TOKEN" | \
+                          docker login -u "$DOCKER_USER" \
+                          --password-stdin
+
+                        docker push $APP_IMAGE:$IMAGE_TAG
+                        docker push $MIGRATION_IMAGE:$IMAGE_TAG
+                    '''
                 }
             }
         }
-        
-        // Add this new stage
-        stage('Update Kubernetes Manifests') {
-            steps {
-                script {
-                    update_k8s_manifests(
-                        imageTag: env.DOCKER_IMAGE_TAG,
-                        manifestsPath: 'kubernetes',
-                        gitCredentials: 'github-credentials',
-                        gitUserName: 'Jenkins CI',
-                        gitUserEmail: 'shubhamnath5@gmail.com'
-                    )
-                }
-            }
+    }
+
+    post {
+        success {
+            echo 'CI pipeline completed successfully!'
+            echo "Published application: ${APP_IMAGE}:${IMAGE_TAG}"
+            echo "Published migration: ${MIGRATION_IMAGE}:${IMAGE_TAG}"
+        }
+
+        failure {
+            echo 'Pipeline failed. Check the console output.'
+        }
+
+        always {
+            sh '''
+                if [ -n "${IMAGE_TAG:-}" ]; then
+                    docker image rm \
+                      easyshop-ci-builder:$IMAGE_TAG || true
+                fi
+            '''
         }
     }
 }
