@@ -1,19 +1,28 @@
-# EasyShop | End-to-End DevOps & GitOps on AWS EKS
+# EasyShop | End-to-End DevSecOps & GitOps on AWS EKS
 
 ![AWS EKS](https://img.shields.io/badge/AWS-EKS-FF9900?logo=amazonwebservices&logoColor=white)
 ![Terraform](https://img.shields.io/badge/IaC-Terraform-844FBA?logo=terraform&logoColor=white)
 ![Jenkins](https://img.shields.io/badge/CI-Jenkins-D24939?logo=jenkins&logoColor=white)
 ![Argo CD](https://img.shields.io/badge/GitOps-Argo%20CD-EF7B4D?logo=argo&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-Deployment-326CE5?logo=kubernetes&logoColor=white)
+![Docker](https://img.shields.io/badge/Containers-Docker-2496ED?logo=docker&logoColor=white)
+![Trivy](https://img.shields.io/badge/Security-Trivy-1904DA?logo=trivy&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Monitoring-Prometheus-E6522C?logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Dashboards-Grafana-F46800?logo=grafana&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-An end-to-end DevOps implementation for a full-stack e-commerce application, covering containerization, automated image delivery, infrastructure as code, Kubernetes orchestration, GitOps, observability, application troubleshooting and release verification.
+EasyShop is a hands-on DevSecOps project that establishes an automated, secure and observable software delivery workflow for a full-stack e-commerce application on AWS EKS.
 
-The objective was to take an existing application and establish a repeatable delivery workflow on AWS, rather than simply deploy a container. The project demonstrates how code changes move from GitHub through Jenkins and Docker Hub to a Kubernetes cluster reconciled by Argo CD.
+The project integrates Terraform, Jenkins, Docker, Kubernetes, Argo CD, Trivy, Prometheus and Grafana. It demonstrates how code changes move from GitHub through CI and security checks to versioned container images and GitOps-based Kubernetes deployments.
 
-**DevOps implementation and application customization:** Akshay Gonga
-**Application repository:** [EasyShop](https://github.com/gongaakshay/tws-e-commerce-app-master)
+**DevOps implementation and application customization:** [Akshay Gonga](https://github.com/gongaakshay)  
 **Reusable Jenkins library:** [jenkins-shared-library](https://github.com/gongaakshay/jenkins-shared-library)
+
+![EasyShop application preview](docs/screenshots/01-application.png)
+
+## Contents
+
+[Results](#verified-project-outcomes) · [Architecture](#architecture) · [Technology stack](#technology-stack) · [CI/CD](#cicd-workflow) · [Infrastructure](#infrastructure-and-kubernetes) · [Observability](#monitoring-and-alerting) · [Troubleshooting](#troubleshooting-and-engineering-decisions) · [Testing](#automated-testing) · [Screenshots](#project-screenshots) · [Setup](#run-and-verify)
 
 ## Verified project outcomes
 
@@ -150,75 +159,45 @@ All 17 tests passed against the local Docker environment. A 14-test subset passe
 
 ## Project screenshots
 
-Implementation evidence captured on 8 December 2026.
+Implementation evidence captured on 8 December 2026. The application preview is shown at the top of this README; the remaining screenshots document the delivery pipeline, infrastructure, observability and testing.
 
-### Application preview
+### CI/CD and container delivery
 
-![EasyShop Application](docs/screenshots/01-application.png)
+| Jenkins pipeline | Successful Jenkins build |
+| :---: | :---: |
+| [![Jenkins pipeline](docs/screenshots/02-jenkins-pipeline.png)](docs/screenshots/02-jenkins-pipeline.png) | [![Successful build](docs/screenshots/03-jenkins-success.png)](docs/screenshots/03-jenkins-success.png) |
 
-<details>
-<summary><b>CI/CD Pipeline and Docker Images</b></summary>
+**Docker Hub — versioned container images**
 
-### Jenkins Pipeline
+[![Docker Hub images](docs/screenshots/04-dockerhub.png)](docs/screenshots/04-dockerhub.png)
 
-![Jenkins Pipeline](docs/screenshots/02-jenkins-pipeline.png)
+### AWS infrastructure and GitOps
 
-### Successful Build
+**Argo CD — Synced / Healthy**
 
-![Jenkins Success](docs/screenshots/03-jenkins-success.png)
+[![Argo CD application status](docs/screenshots/05-argocd.png)](docs/screenshots/05-argocd.png)
 
-### Versioned Docker Images
+| AWS EKS cluster | Kubernetes resources and persistent storage |
+| :---: | :---: |
+| [![AWS EKS cluster](docs/screenshots/06-eks-cluster.png)](docs/screenshots/06-eks-cluster.png) | [![Kubernetes resources](docs/screenshots/10-kubernetes.png)](docs/screenshots/10-kubernetes.png) |
 
-![Docker Hub](docs/screenshots/04-dockerhub.png)
+### Monitoring and alerting
 
-</details>
+**Grafana — application and infrastructure monitoring**
 
-<details>
-<summary><b>AWS Infrastructure and GitOps</b></summary>
+[![Grafana monitoring dashboard](docs/screenshots/07-grafana.png)](docs/screenshots/07-grafana.png)
 
-### Argo CD - Synced and Healthy
+| Prometheus — custom alert rules | Alertmanager |
+| :---: | :---: |
+| [![Prometheus alert rules](docs/screenshots/08-prometheus.png)](docs/screenshots/08-prometheus.png) | [![Alertmanager](docs/screenshots/09-alertmanager.png)](docs/screenshots/09-alertmanager.png) |
 
-![Argo CD](docs/screenshots/05-argocd.png)
+### Automated testing
 
-### AWS EKS Cluster
+| Local regression — 17/17 passed | EKS smoke tests — 14/14 passed |
+| :---: | :---: |
+| [![Local regression tests](docs/screenshots/11-local-testing.png)](docs/screenshots/11-local-testing.png) | [![EKS smoke tests](docs/screenshots/12-eks-testing.png)](docs/screenshots/12-eks-testing.png) |
 
-![AWS EKS](docs/screenshots/06-eks-cluster.png)
-
-### Kubernetes Resources and Persistent Storage
-
-![Kubernetes](docs/screenshots/10-kubernetes.png)
-
-</details>
-
-<details>
-<summary><b>Monitoring and Alerting</b></summary>
-
-### Grafana Monitoring Dashboard
-
-![Grafana](docs/screenshots/07-grafana.png)
-
-### Prometheus Custom Alert Rules
-
-![Prometheus](docs/screenshots/08-prometheus.png)
-
-### Alertmanager
-
-![Alertmanager](docs/screenshots/09-alertmanager.png)
-
-</details>
-
-<details>
-<summary><b>Automated Testing Results</b></summary>
-
-### Local Regression Tests - 17/17 Passed
-
-![Local Tests](docs/screenshots/11-local-testing.png)
-
-### AWS EKS Smoke Tests - 14/14 Passed
-
-![EKS Tests](docs/screenshots/12-eks-testing.png)
-
-</details>
+Click a screenshot to view it at full size.
 
 ## Repository structure
 
@@ -237,6 +216,8 @@ Implementation evidence captured on 8 December 2026.
 │   ├── values.yaml               # Helm configuration
 │   ├── alert-rules.yaml           # Custom Prometheus rules
 │   └── dashboards/               # Exported Grafana dashboard
+├── docs/
+│   └── screenshots/               # Project implementation evidence
 ├── qa/                            # Playwright configuration and test suite
 ├── src/                           # Application source
 └── LICENSE                        # Original MIT license
