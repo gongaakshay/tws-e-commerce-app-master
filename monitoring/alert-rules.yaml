@@ -1,0 +1,59 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: easyshop-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: easyshop.rules
+      rules:
+        - alert: EasyShopReplicaUnavailable
+          expr: |
+            kube_deployment_status_replicas_available{namespace="easyshop",deployment="easyshop"}
+            <
+            kube_deployment_spec_replicas{namespace="easyshop",deployment="easyshop"}
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "EasyShop replicas unavailable"
+
+        - alert: EasyShopHighCPU
+          expr: |
+            sum by (namespace, pod) (
+              rate(container_cpu_usage_seconds_total{namespace="easyshop",container!="",container!="POD"}[5m])
+            )
+            /
+            sum by (namespace, pod) (
+              kube_pod_container_resource_requests{namespace="easyshop",resource="cpu"}
+            ) > 0.8
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High CPU usage on {{ $labels.pod }}"
+
+        - alert: EasyShopHighMemory
+          expr: |
+            sum by (namespace, pod) (
+              container_memory_working_set_bytes{namespace="easyshop",container!="",container!="POD"}
+            )
+            /
+            sum by (namespace, pod) (
+              kube_pod_container_resource_limits{namespace="easyshop",resource="memory"}
+            ) > 0.8
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High memory usage on {{ $labels.pod }}"
+
+        - alert: EasyShopContainerRestart
+          expr: |
+            increase(kube_pod_container_status_restarts_total{namespace="easyshop"}[5m]) > 0
+          labels:
+            severity: warning
+          annotations:
+            summary: "Container restarted in {{ $labels.pod }}"
