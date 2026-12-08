@@ -23,7 +23,6 @@ The project integrates Terraform, Jenkins, Docker, Kubernetes, Argo CD, Trivy, P
          alt="Explore Live Application"/>
   </a>
 </p>
-  <br>
 <br>
 
 **DevOps implementation and application customization:** [Akshay Gonga](https://github.com/gongaakshay)  
