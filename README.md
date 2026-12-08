@@ -326,6 +326,4 @@ EasyShop is an adaptation of an existing open-source e-commerce project. The ori
 
 ### Author
 
-**Akshay Gonga**
-
-[GitHub](https://github.com/gongaakshay)
+**Akshay Gonga**: [GitHub](https://github.com/gongaakshay)
