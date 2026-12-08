@@ -67,7 +67,7 @@ const FilterByPrize = () => {
     e.preventDefault();
     const { min, max } = priceData;
     // if (!min || !max) return;
-    if (min > max) {
+    if (min && max && Number(min) > Number(max)) {
       alert("max price must be greater than min");
       return;
     }

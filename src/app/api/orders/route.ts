@@ -127,10 +127,14 @@ export async function POST(request: NextRequest) {
         };
       })
     );
-    const total = pricedItems.reduce(
+    const subtotal = pricedItems.reduce(
       (sum, item) => sum + item.price * item.quantity,
       0
     );
+
+    const shipping = 10;
+    const tax = 10;
+    const total = Math.round((subtotal + shipping + tax) * 100) / 100;
 
     let order;
     try {

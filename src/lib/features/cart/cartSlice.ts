@@ -96,6 +96,7 @@ export const cartSlice = createSlice({
           return;
         }
         item.amount = item.amount ? item.amount - 1 : 1;
+        localStorage.setItem("cartItems", JSON.stringify(state.cartItems));
         return;
       }
     },

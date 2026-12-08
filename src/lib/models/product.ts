@@ -1,6 +1,13 @@
 import mongoose from 'mongoose';
 
 const productSchema = new mongoose.Schema({
+  _id: {
+    type: String,
+    required: true,
+    default: function (this: { originalId?: string }) {
+      return this.originalId;
+    }
+  },
   originalId: {
     type: String,
     required: true,
