@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: easyshop
-          image: gongaakshay71/easyshop-app:ci-18-b850b348b4df
+          image: gongaakshay71/easyshop-app:ci-20-9fe29a653319
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
