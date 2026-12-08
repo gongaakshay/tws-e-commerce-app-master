@@ -321,3 +321,11 @@ Only the application should be exposed, not administrative interfaces or MongoDB
 ## Credits and license
 
 EasyShop is an adaptation of an existing open-source e-commerce project. The original application and its contributors retain their attribution under the [MIT license](LICENSE). This repository focuses on Akshay Gonga's DevOps implementation, infrastructure configuration, CI/CD and GitOps workflow, observability, application fixes and automated testing. The original application is not claimed as entirely original work.
+
+---
+
+### Author
+
+**Akshay Gonga**
+
+[GitHub](https://github.com/gongaakshay)
