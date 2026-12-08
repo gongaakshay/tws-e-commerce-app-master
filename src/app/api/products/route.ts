@@ -52,6 +52,12 @@ export async function GET(request: NextRequest) {
       query.categories = { $in: categories };
     }
 
+    // Filter by color
+    const color = searchParams.get('color')?.trim();
+    if (color) {
+      query.colors = new RegExp(`^${escapeRegex(color)}$`, 'i');
+    }
+
     // Filter by price range
     if (searchParams.has('minPrice') || searchParams.has('maxPrice')) {
       const priceFilter: Record<string, number> = {};

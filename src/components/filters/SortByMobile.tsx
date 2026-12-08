@@ -33,9 +33,9 @@ const defaultOptions = [
   },
   {
     name: "Popularity",
-    value: "popularity",
+    value: "rating_desc",
     sortField: "rating",
-    order: "asc",
+    order: "desc",
   },
 ];
 

@@ -19,19 +19,29 @@ const ProductGrid = async ({ params, searchParams }: CategoryPageProps) => {
     
     const queryParams = {
       page: searchParams?.page || "1",
-      q: searchParams?.q || "",
-      sort: searchParams?.sort || "",
-      order: searchParams?.order || "",
-      color: searchParams?.color || "",
-      minPrice: searchParams?.minPrice || "",
-      maxPrice: searchParams?.maxPrice || "",
+      limit: 10,
       shop_category: shop,
-      ...(category && { categories: category })
+      ...(category && { categories: category }),
+      ...(searchParams?.q && {
+        search: searchParams.q
+      }),
+      ...(searchParams?.sort && {
+        sort: `${searchParams.sort}:${searchParams.order || "asc"}`
+      }),
+      ...(searchParams?.color && {
+        color: searchParams.color
+      }),
+      ...(searchParams?.minPrice && {
+        minPrice: searchParams.minPrice
+      }),
+      ...(searchParams?.maxPrice && {
+        maxPrice: searchParams.maxPrice
+      }),
     };
 
     const res = await fetchData.get('/products', queryParams);
     const products = (res.data?.products || []) as AllProduct[];
-    const totalCount = res.data?.total || 0;
+    const totalCount = res.data?.pagination?.total || 0;
     const settings = layoutSettings?.[shop] || { productCardVariants: 'style-1' };
 
     if (products.length === 0) {

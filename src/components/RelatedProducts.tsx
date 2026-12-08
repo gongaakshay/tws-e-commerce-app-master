@@ -1,6 +1,5 @@
 import fetchData from "@/lib/fetchDataFromApi";
 import layoutSettings from "@/lib/layoutSettings";
-import { rgx } from "@/lib/utils";
 import ProductCard from "./cards/ProductCard";
 
 type RelatedProductsProps = {
@@ -12,8 +11,10 @@ const RelatedProducts = async ({
   category,
   shop_category,
 }: RelatedProductsProps) => {
-  const res = await fetchData.get(`/products/${shop_category}/${category}`, {
-    limit: "5",
+  const res = await fetchData.get("/products", {
+    shop_category,
+    categories: category,
+    limit: 5,
   });
 
   const products: AllProduct[] = res.data.products || [];

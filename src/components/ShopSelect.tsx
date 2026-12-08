@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import React, { useEffect, useState, useCallback } from "react";
+import React from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import Image from "next/image";
 import {
@@ -22,24 +22,22 @@ type ShopOption = {
 const ShopSelect = () => {
   const router = useRouter();
   const pathname = usePathname();
-  const [selectedShop, setSelectedShop] = useState<ShopOption>({
-    title: "Select Shop",
-    icon: "",
-  });
+  const currentShop = pathname?.split("/")[1] === "shops"
+    ? pathname.split("/")[2]
+    : undefined;
 
-  const handleSelectShop = useCallback((shop?: string) => {
-    if (shop) {
-      const foundShop = shops.find((s) => s.title === shop);
-      setSelectedShop(foundShop || { title: "Select Shop", icon: "" });
-      router.push(`/shops/${shop}`);
-    }
-  }, [router]);
+  const selectedShop: ShopOption =
+    shops.find((s) => s.title === currentShop) ||
+    { title: "Select Shop", icon: "" };
 
-  useEffect(() => {
-    if (selectedShop) {
-      handleSelectShop(selectedShop.title);
+  const handleSelectShop = (shop: string) => {
+    if (!shops.some((s) => s.title === shop)) return;
+
+    const target = `/shops/${shop}`;
+    if (pathname !== target) {
+      router.push(target);
     }
-  }, [selectedShop, handleSelectShop]);
+  };
 
   return (
     <DropdownMenu modal={false}>
