@@ -16,7 +16,6 @@ EasyShop is a hands-on DevSecOps project that establishes an automated, secure a
 The project integrates Terraform, Jenkins, Docker, Kubernetes, Argo CD, Trivy, Prometheus and Grafana. It demonstrates how code changes move from GitHub through CI and security checks to versioned container images and GitOps-based Kubernetes deployments.
 
 <br>
- **Live Application:** 
   <a href="https://easyshop-gonga-akshay.vercel.app">
      <img src="https://img.shields.io/badge/EXPLORE_LIVE_APPLICATION-00C853?style=for-the-badge&logo=vercel&logoColor=white" height="45" alt="Live Demo"/>
   </a>
