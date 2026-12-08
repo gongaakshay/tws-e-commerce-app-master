@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="400" height="80" viewBox="0 0 400 80">
+
+  <defs>
+    <linearGradient id="gold"
+                    x1="0%" y1="0%"
+                    x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#99701C"/>
+      <stop offset="25%" stop-color="#E8BD57"/>
+      <stop offset="45%" stop-color="#FFF8C5"/>
+      <stop offset="65%" stop-color="#D4A437"/>
+      <stop offset="85%" stop-color="#FFF2A0"/>
+      <stop offset="100%" stop-color="#99701C"/>
+
+      <animateTransform
+        attributeName="gradientTransform"
+        type="rotate"
+        from="0 .5 .5"
+        to="360 .5 .5"
+        dur="3s"
+        repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="5" y="5" width="390" height="70"
+        rx="12" fill="url(#gold)" opacity=".15"/>
+
+  <rect x="10" y="10" width="380" height="60"
+        rx="9" fill="url(#gold)"/>
+
+  <rect x="13.5" y="13.5" width="373" height="53"
+        rx="6" fill="#FFFFFF"/>
+
+  <path d="M30 50 L42 29 L54 50 Z"
+        fill="#111111"/>
+
+  <text x="205" y="45"
+        font-size="16"
+        font-weight="700"
+        font-family="Arial, sans-serif"
+        text-anchor="middle"
+        fill="#111111">
+    EXPLORE LIVE APPLICATION
+  </text>
+
+  <path d="M350 30 H364 V44 M364 30 L348 46"
+        stroke="#111111"
+        stroke-width="2"
+        fill="none"
+        stroke-linecap="round"/>
+</svg>
