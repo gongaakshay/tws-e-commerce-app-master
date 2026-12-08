@@ -18,7 +18,7 @@ The project integrates Terraform, Jenkins, Docker, Kubernetes, Argo CD, Trivy, P
 <br>
 
   <a href="https://easyshop-gonga-akshay.vercel.app">
-    <img src="https://img.shields.io/badge/EXPLORE_LIVE_APPLICATION-00C853?style=for-the-badge&logo=vercel&logoColor=white" height="45" alt="Live Demo"/>
+    Live Application: <img src="https://img.shields.io/badge/EXPLORE_LIVE_APPLICATION-00C853?style=for-the-badge&logo=vercel&logoColor=white" height="45" alt="Live Demo"/>
   </a>
 
 <br>
