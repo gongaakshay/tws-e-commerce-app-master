@@ -17,29 +17,9 @@ The project integrates Terraform, Jenkins, Docker, Kubernetes, Argo CD, Trivy, P
 
 <br>
 
-<h1 align="center">🚀 EasyShop</h1>
-
-<h3 align="center">
-End-to-End DevSecOps & GitOps Platform on AWS
-</h3>
-
-<p align="center">
   <a href="https://easyshop-gonga-akshay.vercel.app">
     <img src="https://img.shields.io/badge/EXPLORE_LIVE_APPLICATION-00C853?style=for-the-badge&logo=vercel&logoColor=white" height="45" alt="Live Demo"/>
   </a>
-</p>
-
-<p align="center">
-  <a href="https://easyshop-gonga-akshay.vercel.app">
-    <b>easyshop-gonga-akshay.vercel.app</b>
-  </a>
-</p>
-
-<p align="center">
-  <i>Live demo hosted on Vercel with MongoDB Atlas</i>
-</p>
-
-<hr>
 
 <br>
 
